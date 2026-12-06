@@ -1,7 +1,9 @@
-.outer{height:420vh;position:relative}
-@media (max-width:900px){.outer{height:520svh}}
+.outer{height:calc(var(--cards,4)*90vh + 60vh);position:relative}
+@media (max-width:900px){.outer{height:calc(var(--cards,4)*110svh + 80svh)}}
 .sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .head{position:absolute;top:clamp(72px,10vh,96px);left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;align-items:baseline}
+.labelRow{display:flex;align-items:baseline;gap:var(--s-4,16px)}
+.counter{font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:11px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .all{font-size:var(--fs-label);font-weight:700;border-bottom:1px solid var(--line-strong);padding-bottom:2px}
 .all:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
 .track{display:flex;gap:clamp(24px,3vw,48px);padding:0 var(--gutter);width:max-content;align-items:flex-end;will-change:transform;backface-visibility:hidden}
@@ -31,7 +33,7 @@
   font-family:var(--font-mono,ui-monospace,Menlo,monospace);
   font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
 }
-.bar{flex:1;min-width:0;height:1px;background:var(--line);position:relative;overflow:hidden;transition:opacity .5s var(--ease)}
+.bar{flex:1;min-width:0;height:2px;background:var(--line);position:relative;overflow:hidden;transition:opacity .5s var(--ease)}
 .fill{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left center;will-change:transform}
 /* End of the pinned range: the bar retracts left→right and fades before the section scrolls away. */
 .rail[data-done=true] .bar{opacity:0}
@@ -40,10 +42,9 @@
 .iconMouse{display:block}
 .wheel{animation:hintWheel 1.6s var(--ease) infinite}
 
-/* Touch tablets in pinned mode: drop the mouse, point the arrow down (scroll, don't swipe). */
+/* Touch tablets in pinned mode: drop the mouse (scroll, don't swipe). */
 @media (pointer:coarse){
   .iconMouse{display:none}
-  .arrow{transform:rotate(90deg);animation-name:hintArrowDown}
 }
 
 @keyframes hintWheel{
@@ -52,14 +53,9 @@
   100%{transform:translateY(0);opacity:1}
 }
 @keyframes hintArrow{
-  0%,20%{transform:translateX(0);opacity:.45}
-  55%{transform:translateX(5px);opacity:1}
-  100%{transform:translateX(0);opacity:.45}
-}
-@keyframes hintArrowDown{
-  0%,20%{transform:rotate(90deg) translateX(0);opacity:.45}
-  55%{transform:rotate(90deg) translateX(5px);opacity:1}
-  100%{transform:rotate(90deg) translateX(0);opacity:.45}
+  0%,20%{transform:translateY(0);opacity:.45}
+  55%{transform:translateY(5px);opacity:1}
+  100%{transform:translateY(0);opacity:.45}
 }
 
 /* —— Phone / reduced-motion: plain vertical card stack —— */
@@ -75,5 +71,5 @@
   }
   .intro{grid-column:1/-1;width:auto;padding-bottom:0}
   .track > a{width:auto}
-  .tail,.rail{display:none}
+  .tail,.rail,.counter{display:none}
 }

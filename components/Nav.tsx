@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { t, type Lang } from '@/content/i18n';
-import { PROJECTS } from '@/content/projects';
+import { HOME_COUNT } from '@/content/projects';
 import { cv } from '@/content/cv';
 import s from './Nav.module.css';
 export default function Nav({ lang }: { lang: Lang }) {
@@ -32,7 +32,7 @@ export default function Nav({ lang }: { lang: Lang }) {
     {open && <div className={s.menu}>
       <div className={s.menuList}>
         <Link href={'/' + lang} className={s.menuHome}>{d.nav.home}</Link>
-        <Link href={'/' + lang + '/work'} className={'display ' + s.menuItem}>{d.nav.work}<span className={s.count}>{String(PROJECTS.length).padStart(2, '0')}</span></Link>
+        <Link href={'/' + lang + '/work'} className={'display ' + s.menuItem}>{d.nav.work}<span className={s.count}>{String(HOME_COUNT).padStart(2, '0')}</span></Link>
         <Link href={'/' + lang + '/about'} className={'display ' + s.menuItem}>{d.nav.about}</Link>
         <a href={resume.href} download={resume.download} target="_blank" rel="noreferrer" className={'display ' + s.menuItem}>{d.contact.resume}<span className={s.count}>PDF ↓</span></a>
       </div>

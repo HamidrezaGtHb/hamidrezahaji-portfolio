@@ -565,5 +565,10 @@ export function localized(p: Project, lang: Lang) {
   };
 }
 export type LocalizedProject = ReturnType<typeof localized>;
+/** When "true", the homepage lists every project instead of only `featured` ones. */
+const SHOW_ALL = process.env.NEXT_PUBLIC_SHOW_ALL_PROJECTS === 'true';
+/** Projects shown on the homepage scroller; its length also drives the section height and counters. */
+export const HOME_PROJECTS = PROJECTS.filter(p => SHOW_ALL || p.featured);
+export const HOME_COUNT = HOME_PROJECTS.length;
 export function getProject(slug: string) { return PROJECTS.find(p => p.slug === slug); }
 export function nextProject(slug: string) { const i = PROJECTS.findIndex(p => p.slug === slug); return PROJECTS[(i + 1) % PROJECTS.length]; }
