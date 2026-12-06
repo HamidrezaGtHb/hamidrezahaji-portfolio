@@ -7,7 +7,10 @@
 .meta{margin-top:clamp(32px,5vh,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 24px;border-top:1px solid var(--ink);padding-top:20px}
 .metaK{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .metaV{font-size:16px;font-weight:600}
-.hero{--d:.55s}
+.hero{--d:.55s;max-height:calc(100svh - 140px)}
+.hero img{object-fit:contain}
+/* Keep the 16:9 cover fully inside the viewport on desktop, centered. */
+@media (min-width:901px){.main .hero{width:min(100%,calc((100svh - 140px) * 16 / 9));margin-inline:auto}}
 .hero [data-reveal-img],.hero > div:first-child{animation:zoomIn 1.6s .55s var(--ease) both}
 .body{padding:var(--section-y) var(--gutter);display:flex;flex-direction:column;gap:var(--block-gap)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vh,40px) clamp(24px,4vw,64px)}

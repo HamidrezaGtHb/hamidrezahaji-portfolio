@@ -9,6 +9,8 @@ import Label from './ui/Label';
 import Rich from './ui/Rich';
 import s from './WorkScroller.module.css';
 
+/** When "true", the homepage lists every project instead of only `featured` ones. */
+const SHOW_ALL = process.env.NEXT_PUBLIC_SHOW_ALL_PROJECTS === 'true';
 /** Time constant of the easing, in ms: the track closes ~63% of the remaining distance
  *  per TAU. Kept in time rather than per-frame so 60Hz and 120Hz displays feel the same. */
 const TAU = 110;
@@ -110,7 +112,7 @@ export default function WorkScroller({ lang, d }: { lang: Lang; d: Dict }) {
             <Display size="m"><Rich text={d.work.title} /></Display>
             <p className={s.sub}>{d.work.sub}</p>
           </div>
-          {PROJECTS.map((p, i) => <ProjectCard key={p.slug} p={localized(p, lang)} lang={lang} view={d.work.view} priority={i === 0} />)}
+          {PROJECTS.filter(p => SHOW_ALL || p.featured).map((p, i) => <ProjectCard key={p.slug} p={localized(p, lang)} lang={lang} view={d.work.view} priority={i === 0} />)}
           <div className={s.tail} />
         </div>
         <div ref={rail} className={s.rail} data-done="false" aria-hidden="true">

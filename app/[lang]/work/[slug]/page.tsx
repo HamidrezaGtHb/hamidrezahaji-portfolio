@@ -23,7 +23,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
       </div>
     </section>
     <section className="gutter">
-      <Media bg={p.bg} fg={p.fg} caption={p.hero} ratio="wide" src={p.workSrc ?? p.homeSrc} alt={p.title} priority className={s.hero + ' rise'} />
+      <Media bg={p.bg} fg={p.fg} caption={p.hero} ratio="wide" src={p.workSrc ?? p.homeSrc} alt={p.title} sizes="(max-width: 768px) 100vw, min(1600px, 92vw)" priority className={s.hero + ' rise'} />
     </section>
     <section className={s.body}>
       {p.sections.map(sec => (
@@ -32,8 +32,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ lang: 
           <div className={s.col}>
             <p className={s.p}>{sec.p}</p>
             {sec.shots?.length
-              ? sec.shots.map((sh, j) => <Media key={j} bg={p.bgSoft} caption={sh.cap} ratio={sh.ratio ?? 'landscape'} soft zoomOnReveal src={sh.src} alt={sec.h} sizes="(max-width:900px) 100vw, 50vw" />)
-              : sec.img && <Media bg={p.bgSoft} caption={sec.img} ratio="still" soft zoomOnReveal src={sec.src} alt={sec.h} sizes="(max-width:900px) 100vw, 50vw" />}
+              ? sec.shots.map((sh, j) => <Media key={j} bg={p.bgSoft} caption={sh.cap} ratio={sh.ratio ?? 'landscape'} soft zoomOnReveal src={sh.src} alt={sec.h} sizes="(max-width: 768px) 100vw, 50vw" />)
+              : sec.img && <Media bg={p.bgSoft} caption={sec.img} ratio="still" soft zoomOnReveal src={sec.src} alt={sec.h} sizes="(max-width: 768px) 100vw, 50vw" />}
           </div>
         </Reveal>
       ))}

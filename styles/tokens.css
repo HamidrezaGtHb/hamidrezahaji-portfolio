@@ -9,8 +9,9 @@
   /* — Color: ink / paper / accent ————————————————— */
   --ink:#2A2826;            /* primary text, solid buttons        */
   --ink-2:#3A3835;          /* body copy on paper                 */
-  --muted:#7A756D;          /* labels, captions, secondary        */
-  --muted-2:#A8A39B;        /* de-emphasised words, footer labels */
+  --muted:#6E6A63;          /* labels, captions, secondary (AA 4.5:1 on paper) */
+  --muted-2:#8C877E;        /* de-emphasised words on paper (≥3:1, large text) */
+  --muted-inverted:#A8A39B; /* labels / meta on the dark footer   */
   --accent:#8C877E;         /* dots, progress bar, selection      */
   --paper:#F7F5F1;          /* page background                    */
   --paper-2:#E9E7E2;        /* image wells, placeholders          */
@@ -50,7 +51,12 @@
   /* — Space ——————————————————————————————————————— */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px;
   --s-7:32px; --s-8:40px; --s-9:56px; --s-10:72px;
-  --gutter:clamp(20px,4vw,56px);                 /* page side padding    */
+  --page-gutter:clamp(20px,5vw,96px);            /* minimum page side padding */
+  --page-max:1600px;                             /* max width of main content */
+  /* Side padding used by nav, sections and footer: --page-gutter, growing on
+     very wide screens so content never exceeds --page-max. Full-bleed
+     elements simply don't use it. */
+  --gutter:max(var(--page-gutter),calc((100vw - var(--page-max)) / 2));
   --stack:clamp(20px,3vh,32px);
 
   /* — Section rhythm ———————————————————————————————
@@ -83,4 +89,13 @@
 
   /* — Layers ——————————————————————————————————————— */
   --z-nav:50; --z-menu:45; --z-intro:100; --z-progress:60;
+
+  /* — Floating nav (glass pill) ——————————————————— */
+  --glass-bg:rgb(247 245 241 / .78);
+  --glass-bg-solid:rgb(247 245 241 / .96);   /* no backdrop-filter fallback */
+  --glass-line:rgb(20 19 17 / .08);
+  --glass-shadow:0 4px 24px rgb(0 0 0 / .06);
+  --glass-blur:blur(16px) saturate(1.4);
+  --nav-top:16px;
+  --nav-offset:88px;                          /* scroll-margin-top for anchored sections */
 }

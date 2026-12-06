@@ -3,12 +3,14 @@ export type SectionShot = { src: string; cap: string; ratio?: 'landscape' | 'wid
 export type ProjectSection = { n: string; h: string; p: string; img?: string; shots?: SectionShot[] };
 export type ProjectLocale = { title: string; tag: string; metaLine: string; coverAlt: string; hero: string; meta: [string, string][]; sections: ProjectSection[] };
 export type ProjectImages = { home?: string; homeMobile?: string; work?: string; s?: string[] };
-export type Project = { slug: string; bg: string; fg: string; bgSoft: string; year: string; img: ProjectImages; en: ProjectLocale; de: ProjectLocale };
+/** `featured`: show on the homepage work scroller. Flip to true once a project has a real cover image. */
+export type Project = { slug: string; featured: boolean; bg: string; fg: string; bgSoft: string; year: string; img: ProjectImages; en: ProjectLocale; de: ProjectLocale };
 /** Optimized images live in /public/work/<slug>/{cover,sections}/. Originals in images/<slug>/. */
 export const IMG = '/work/';
 export const PROJECTS: Project[] = [
  {
   slug: "palphone",
+  featured: true,
   bg: "#B8233F",
   fg: "#FBE9ED",
   bgSoft: "#F6E4E8",
@@ -141,6 +143,7 @@ export const PROJECTS: Project[] = [
  },
  {
   slug: "marefat",
+  featured: true,
   bg: "#4F6B3A",
   fg: "#EEF3E8",
   bgSoft: "#E9EEE3",
@@ -242,6 +245,7 @@ export const PROJECTS: Project[] = [
  },
  {
   slug: "leitner",
+  featured: false,
   bg: "#8C877E",
   fg: "#FBEFE8",
   bgSoft: "#F3E6DE",
@@ -339,117 +343,8 @@ export const PROJECTS: Project[] = [
   }
  },
  {
-  slug: "payman",
-  bg: "#1E2F4A",
-  fg: "#E6ECF5",
-  bgSoft: "#E3E8F0",
-  year: "2022",
-  img: {},
-  en: {
-   title: "Payman",
-   tag: "A super-app for taxi and truck drivers — services, shop, customer club, news, learning and chat in one place.",
-   metaLine: "Driver super-app · iOS, Android · 2022",
-   coverAlt: "Payman driver super-app home screen",
-   hero: "Payman screens",
-   meta: [
-    [
-     "Role",
-     "Product Designer · Logo"
-    ],
-    [
-     "Timeline",
-     "Feb – May 2022"
-    ],
-    [
-     "Platform",
-     "iOS · Android"
-    ],
-    [
-     "Tools",
-     "Sketch · Adobe XD · Illustrator · Photoshop · Zeplin"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Context",
-     h: "One app where drivers order services, buy parts for their car, learn about their job and earn certificates.",
-     p: "Payman serves three very different groups — public taxi drivers, private drivers and truck drivers — with dozens of services. I owned product design and the new logo.",
-     img: "Home"
-    },
-    {
-     n: "02 · Challenge",
-     h: "Improve a large service catalogue without redesigning everything.",
-     p: "The brief was explicit: read and analyse the existing services, improve their UX components rather than rebuild them, and design the new areas — customer club, news, learning, chat.",
-     img: "Services"
-    },
-    {
-     n: "03 · Approach",
-     h: "Fully design the new surfaces; systematically upgrade the existing ones.",
-     p: "Home, customer club, chat and learning were designed end-to-end. For the service flows we refined shared components and added services that did not exist yet, planned for step-by-step production in later phases.",
-     img: "Chat"
-    },
-    {
-     n: "04 · Learnings",
-     h: "Meeting the drivers was the best part.",
-     p: "Getting to know the taxi-driver community gave me a much better understanding of their daily challenges in Iran — and it was my first project in Adobe XD.",
-     img: "Learning"
-    }
-   ]
-  },
-  de: {
-   title: "Payman",
-   tag: "Eine Super-App für Taxi- und LKW-Fahrer – Dienstleistungen, Shop, Kundenclub, News, Lernen und Chat an einem Ort.",
-   metaLine: "Fahrer-Super-App · iOS, Android · 2022",
-   coverAlt: "Startbildschirm der Payman Fahrer-Super-App",
-   hero: "Payman-Screens",
-   meta: [
-    [
-     "Rolle",
-     "Produktdesigner · Logodesign"
-    ],
-    [
-     "Zeitraum",
-     "Feb. – Mai 2022"
-    ],
-    [
-     "Plattform",
-     "iOS · Android"
-    ],
-    [
-     "Tools",
-     "Sketch · Adobe XD · Illustrator · Photoshop · Zeplin"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Kontext",
-     h: "Eine App, in der Fahrer Dienstleistungen bestellen, Produkte fürs Auto kaufen, etwas über ihren Job lernen und Zertifikate bekommen.",
-     p: "Payman bedient drei sehr unterschiedliche Gruppen – öffentliche und private Taxifahrer sowie LKW-Fahrer – mit vielen Services. Ich verantwortete Produktdesign und das neue Logo.",
-     img: "Home"
-    },
-    {
-     n: "02 · Herausforderung",
-     h: "Einen großen Servicekatalog verbessern, ohne alles neu zu gestalten.",
-     p: "Die Vorgabe war klar: die bestehenden Dienstleistungen lesen und analysieren, ihre UX-Komponenten verbessern statt komplett neu designen – und die neuen Bereiche gestalten: Kundenclub, News, Lernen, Chat.",
-     img: "Dienstleistungen"
-    },
-    {
-     n: "03 · Ansatz",
-     h: "Neue Bereiche vollständig designen, bestehende systematisch aufwerten.",
-     p: "Homepage, Kundenclub, Chat und Learning wurden voll gestaltet. Bei den Service-Flows haben wir gemeinsame Komponenten verbessert und fehlende Dienstleistungen neu designt – Schritt für Schritt für die Produktion in den nächsten Phasen.",
-     img: "Chat"
-    },
-    {
-     n: "04 · Learnings",
-     h: "Die Begegnung mit den Fahrern war das Beste.",
-     p: "Die Bekanntschaft mit der Taxifahrer-Gruppe hat mir große Freude bereitet; ich habe ihre Herausforderungen im Iran viel besser verstanden – und erstmals mit Adobe XD gearbeitet.",
-     img: "Lernen"
-    }
-   ]
-  }
- },
- {
   slug: "tabassom",
+  featured: true,
   bg: "#3B2E6B",
   fg: "#EEEAF6",
   bgSoft: "#ECE8F3",
@@ -560,6 +455,7 @@ export const PROJECTS: Project[] = [
  },
  {
   slug: "identity",
+  featured: true,
   bg: "#2A2826",
   fg: "#F7F5F1",
   bgSoft: "#E9E7E2",
@@ -644,264 +540,6 @@ export const PROJECTS: Project[] = [
    ]
   }
  },
- {
-  slug: "phonepay",
-  bg: "#6D5A8E",
-  fg: "#F0ECF6",
-  bgSoft: "#ECE8F1",
-  year: "2018–20",
-  img: {},
-  en: {
-   title: "Phonepay",
-   tag: "Digital wallet for the Iranian market — product design and visual brand strategy.",
-   metaLine: "Digital wallet · iOS, Android · {2018–20}",
-   coverAlt: "Phonepay wallet home screen next to its brand assets",
-   hero: "hero: wallet home + brand assets",
-   meta: [
-    [
-     "Role",
-     "UX/UI & Graphic Designer"
-    ],
-    [
-     "Year",
-     "2018 – 2020"
-    ],
-    [
-     "Platform",
-     "iOS · Android"
-    ],
-    [
-     "Scope",
-     "Product · Brand"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Context",
-     h: "A wallet app competing on trust in a crowded payments market.",
-     p: "Owned product design and the visual brand across app, web and marketing.",
-     img: "brand system"
-    },
-    {
-     n: "02 · Outcome",
-     h: "Higher engagement and one consistent visual language across every touchpoint.",
-     p: "Unified components and brand rules made every release feel like the same product.",
-     img: "key screens"
-    }
-   ]
-  },
-  de: {
-   title: "Phonepay",
-   tag: "Digitale Wallet für den iranischen Markt – Produktdesign und visuelle Markenstrategie.",
-   metaLine: "Wallet · iOS, Android · {2018–20}",
-   coverAlt: "Phonepay Wallet-Startbildschirm neben den Brand-Assets",
-   hero: "Hero: Wallet-Home + Brand-Assets",
-   meta: [
-    [
-     "Rolle",
-     "UX/UI & Grafikdesigner"
-    ],
-    [
-     "Jahr",
-     "2018 – 2020"
-    ],
-    [
-     "Plattform",
-     "iOS · Android"
-    ],
-    [
-     "Umfang",
-     "Produkt · Marke"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Kontext",
-     h: "Eine Wallet-App, die in einem vollen Payment-Markt um Vertrauen konkurriert.",
-     p: "Verantwortlich für Produktdesign und die visuelle Marke über App, Web und Marketing.",
-     img: "Markensystem"
-    },
-    {
-     n: "02 · Ergebnis",
-     h: "Mehr Engagement und eine konsistente Bildsprache über alle Touchpoints.",
-     p: "Einheitliche Komponenten und Markenregeln ließen jedes Release wie dasselbe Produkt wirken.",
-     img: "Key Screens"
-    }
-   ]
-  }
- },
- {
-  slug: "carpino",
-  bg: "#2F6F6A",
-  fg: "#E7F2F1",
-  bgSoft: "#E3EEED",
-  year: "2016–18",
-  img: {},
-  en: {
-   title: "Carpino",
-   tag: "Ride-sharing for Iran — driver and passenger apps with real-time tracking.",
-   metaLine: "Ride-sharing · iOS, Android · {2016–18}",
-   coverAlt: "Carpino driver and passenger apps showing a live trip map",
-   hero: "hero: map view, two apps",
-   meta: [
-    [
-     "Role",
-     "UX/UI Designer"
-    ],
-    [
-     "Year",
-     "2016 – 2018"
-    ],
-    [
-     "Platform",
-     "iOS · Android"
-    ],
-    [
-     "Scope",
-     "Two apps"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Context",
-     h: "Two audiences, one live map: drivers and passengers need different things at the same moment.",
-     p: "Designed both apps in parallel — request, match, live tracking, payment and rating.",
-     img: "booking flow"
-    },
-    {
-     n: "02 · Outcome",
-     h: "Faster booking and higher rider satisfaction.",
-     p: "Streamlined the request flow and clarified trip states on the map.",
-     img: "trip states"
-    }
-   ]
-  },
-  de: {
-   title: "Carpino",
-   tag: "Ride-Sharing für den Iran – Fahrer- und Fahrgast-Apps mit Echtzeit-Tracking.",
-   metaLine: "Ride-Sharing · iOS, Android · {2016–18}",
-   coverAlt: "Carpino Fahrer- und Fahrgast-Apps mit Live-Kartenansicht",
-   hero: "Hero: Kartenansicht, zwei Apps",
-   meta: [
-    [
-     "Rolle",
-     "UX/UI Designer"
-    ],
-    [
-     "Jahr",
-     "2016 – 2018"
-    ],
-    [
-     "Plattform",
-     "iOS · Android"
-    ],
-    [
-     "Umfang",
-     "Zwei Apps"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Kontext",
-     h: "Zwei Zielgruppen, eine Live-Karte: Fahrer und Fahrgäste brauchen im selben Moment Unterschiedliches.",
-     p: "Beide Apps parallel gestaltet – Anfrage, Matching, Live-Tracking, Zahlung und Bewertung.",
-     img: "Buchungsflow"
-    },
-    {
-     n: "02 · Ergebnis",
-     h: "Schnellere Buchung und höhere Zufriedenheit.",
-     p: "Anfrageflow gestrafft und Fahrtstatus auf der Karte klarer gemacht.",
-     img: "Fahrtstatus"
-    }
-   ]
-  }
- },
- {
-  slug: "fanavacard",
-  bg: "#8A6A2E",
-  fg: "#F7F0E2",
-  bgSoft: "#F0EADC",
-  year: "2015–16",
-  img: {},
-  en: {
-   title: "FanavaCard",
-   tag: "Payments for {1M+ users}: a simpler first-run flow and services grouped by what people came to do.",
-   metaLine: "Payment app · iOS, Android · {2015–16}",
-   coverAlt: "FanavaCard payment app showing the money-transfer flow",
-   hero: "hero: transfer flow",
-   meta: [
-    [
-     "Role",
-     "UX/UI Designer"
-    ],
-    [
-     "Year",
-     "2015 – 2016"
-    ],
-    [
-     "Platform",
-     "iOS · Android"
-    ],
-    [
-     "Scope",
-     "Payments"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Context",
-     h: "Payments at scale: every extra tap costs real users.",
-     p: "Redesigned transfers, top-ups and bill payments for a million-user base.",
-     img: "transfer flow"
-    },
-    {
-     n: "02 · Outcome",
-     h: "Faster onboarding and reduced drop-off through clearer navigation.",
-     p: "Simplified first-run and grouped services by intent instead of by backend.",
-     img: "onboarding"
-    }
-   ]
-  },
-  de: {
-   title: "FanavaCard",
-   tag: "Zahlungen für {über 1 Mio. Nutzer}: einfacherer Einstieg und Services nach Nutzerzielen gruppiert.",
-   metaLine: "Zahlungs-App · iOS, Android · {2015–16}",
-   coverAlt: "FanavaCard-App mit dem Überweisungsflow",
-   hero: "Hero: Überweisungsflow",
-   meta: [
-    [
-     "Rolle",
-     "UX/UI Designer"
-    ],
-    [
-     "Jahr",
-     "2015 – 2016"
-    ],
-    [
-     "Plattform",
-     "iOS · Android"
-    ],
-    [
-     "Umfang",
-     "Payments"
-    ]
-   ],
-   sections: [
-    {
-     n: "01 · Kontext",
-     h: "Payments im großen Maßstab: jeder zusätzliche Tap kostet echte Nutzer.",
-     p: "Überweisungen, Aufladungen und Rechnungszahlungen für eine Millionen-Nutzerbasis neu gestaltet.",
-     img: "Überweisungsflow"
-    },
-    {
-     n: "02 · Ergebnis",
-     h: "Schnelleres Onboarding und weniger Abbrüche durch klarere Navigation.",
-     p: "Erststart vereinfacht und Services nach Absicht statt nach Backend gruppiert.",
-     img: "Onboarding"
-    }
-   ]
-  }
- }
 ];
 export const SKILL_ROWS = [
     { color: '#2A2826', items: ['User Research','User Flows','Wireframing','Prototyping','Usability Testing','Information Architecture'] },
