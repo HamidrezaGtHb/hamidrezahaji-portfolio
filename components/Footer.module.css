@@ -18,3 +18,19 @@
 .img{object-fit:cover;object-position:center center;filter:grayscale(1);transition:transform 1.2s var(--ease)}
 .portrait:hover .img{transform:scale(1.03)}
 .bottom{margin-top:clamp(24px,4vh,64px);display:flex;justify-content:space-between;gap:var(--s-2) var(--s-5);flex-wrap:wrap;font-size:var(--fs-caption);color:var(--muted-inverted);border-top:1px solid var(--line-inverted);padding-top:14px;font-variant-numeric:tabular-nums}
+
+/* No-portrait footer (About): text left, actions right */
+.split .grid{display:grid;grid-template-columns:7fr 5fr;gap:28px clamp(32px,5vw,80px);align-items:stretch}
+.split .side{min-width:0;align-self:end;text-align:left}
+.split .title{overflow-wrap:normal;word-break:normal;hyphens:none}
+.split .mail{overflow-wrap:anywhere}
+@media (max-width:1023px){.split .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){
+  .split .grid{grid-template-columns:1fr;gap:var(--s-9)}
+  .split .ctaRow{flex-direction:column;align-items:stretch;gap:var(--s-2)}
+  .split .ctaRow>:first-child{width:100%;justify-content:center;min-height:44px}
+  .split .mail{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;max-width:100%;word-break:break-all;border-bottom:0;padding-bottom:0;text-decoration:underline;text-decoration-color:var(--muted-inverted);text-underline-offset:4px}
+  .split .links{flex-wrap:nowrap;gap:var(--s-2) var(--s-7)}
+  .split .links a{min-height:44px}
+  .split .bottom{flex-direction:column;align-items:flex-start;text-align:left}
+}
