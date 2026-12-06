@@ -38,6 +38,6 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
         </Reveal>))}
       </div>
     </section>
-    <Footer lang={lang} d={d} id="contact-about" />
+    <Footer lang={lang} d={d} id="contact-about" showPortrait={false} />
   </main>);
 }
